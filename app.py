@@ -38,31 +38,21 @@ class_names = [
     "Plastic"
 ]
 
-# Image upload option
-st.subheader("📁 Upload Waste Image")
+# Confidence threshold
+CONFIDENCE_THRESHOLD = 70
+
+# Upload and Capture Image
+st.subheader("📷 Upload and Capture Waste Image")
 
 uploaded_file = st.file_uploader(
-    "Choose an image from your device",
+    "Choose or capture an image from your device",
     type=["jpg", "jpeg", "png"]
 )
 
-# Camera capture option
-st.subheader("📷 Capture Waste Image")
-
-camera_file = st.camera_input(
-    "Take a picture using your camera"
-)
-
-# Select image
-image_file = (
-    camera_file if camera_file is not None
-    else uploaded_file
-)
-
 # Display and classify image
-if image_file is not None:
+if uploaded_file is not None:
 
-    image = Image.open(image_file).convert("RGB")
+    image = Image.open(uploaded_file).convert("RGB")
 
     st.image(
         image,
@@ -100,7 +90,29 @@ if image_file is not None:
                 predictions[0][predicted_index] * 100
             )
 
-        # Display results
+        # Check confidence threshold
+        if confidence < CONFIDENCE_THRESHOLD:
+
+            st.warning("⚠️ Unsupported Image!")
+
+            st.write(
+                "This image does not clearly belong to "
+                "any of our six supported waste categories."
+            )
+
+            st.info(
+                "Please upload an image of Cardboard, Glass, "
+                "Metal, Organic Waste, Paper, or Plastic."
+            )
+
+            st.metric(
+                label="Confidence Score",
+                value=f"{confidence:.2f}%"
+            )
+
+            st.stop()
+
+        # Display successful classification
         st.success("Waste Classification Completed!")
 
         st.subheader("Classification Result")
@@ -120,7 +132,7 @@ if image_file is not None:
             "Glass": "Rinse glass containers and place them in the designated glass recycling bin.",
             "Metal": "Clean metal cans and containers before recycling them.",
             "Organic Waste": "Place fruit peels and food scraps in an organic waste or compost bin.",
-            "Paper": "Keep paper clean and dry before placing it in the paper recycling bin.",
+            "Paper": "Keep paper clean and dry before placing it in the recycling bin.",
             "Plastic": "Clean plastic containers and place recyclable plastics in the designated recycling bin."
         }
 
@@ -141,6 +153,6 @@ if image_file is not None:
 
 else:
     st.info(
-        "Please upload an image or capture a picture "
+        "Please upload or capture an image "
         "to start waste classification."
     )
