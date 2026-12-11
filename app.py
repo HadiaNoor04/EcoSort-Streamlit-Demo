@@ -39,7 +39,7 @@ class_names = [
 ]
 
 # Confidence threshold
-CONFIDENCE_THRESHOLD = 70
+CONFIDENCE_THRESHOLD = 40
 
 # Upload and Capture Image
 st.subheader("📷 Upload and Capture Waste Image")
@@ -93,7 +93,7 @@ if uploaded_file is not None:
         # Check confidence threshold
         if confidence < CONFIDENCE_THRESHOLD:
 
-            st.warning("⚠️ Unsupported Image!")
+            st.warning("⚠️ Low Confidence!")
 
             st.write(
                 "This image does not clearly belong to "
