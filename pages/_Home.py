@@ -339,8 +339,6 @@ if st.button(
     st.switch_page(st.session_state["classify_page"])
 
 
-
-
 # ---------------- FOOTER ----------------
 
 st.markdown("""
