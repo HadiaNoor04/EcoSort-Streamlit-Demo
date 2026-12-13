@@ -137,15 +137,16 @@ All generated suggestions and code were reviewed, modified where necessary, and 
 
 ## 13. Team Contributions
 
-Hadia Noor:
+Momna Zia:
 - Dataset preparation and preprocessing.
 - MobileNetV2 model training and fine-tuning.
 - Model evaluation and performance analysis.
 - GitHub repository management and code updates.
 
-Momna Zia:
+Hadia Noor:
 - Streamlit application interface development.
 - Image upload and camera capture functionality.
 - Integration of the trained AI model with Streamlit.
 - Display of classification results and confidence scores.
-- Recycling guidance and application deployment.
+- GitHub repository management and code updates.
+
