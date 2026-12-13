@@ -120,6 +120,7 @@ The application will start, and the local URL will be displayed in the terminal.
 Streamlit Application:https://ecosort-app-demo-ddqukarc84sasff82xmd9y.streamlit.app/Home
 
 **GitHub Repository:** https://github.com/HadiaNoor04/EcoSort-Streamlit-Demo
+**Demo Video:** https://drive.google.com/file/d/1X63npT0SJQ29dmDGcBLY4UN_tx8JgAhH/view?usp=sharing
 
 ## 11. Limitations
 
